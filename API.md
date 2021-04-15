@@ -1,10 +1,8 @@
-## API
+## **useForm**(Array) _returns_ Object
 
-### **useForm**(Array) _returns_ Object
+### Arguments
 
-#### Arguments
-
-The hook accepts an array of options having following properties-
+The hook accepts an array of options with following properties-
 
 | Property     | Type                                           | Default | Description                                                                 |
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
@@ -13,7 +11,7 @@ The hook accepts an array of options having following properties-
 | transform     | callback (value)=>string                      |         | callback for transforming value when the value gets changed                               |
 | validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate value when the value gets changed. Marks field as invalid if returns `false` or when error is set using `setError` |
 
-##### Example of `transform` and `validate` callbacks
+#### Passing `transform` and `validate` callbacks
 
 ```js
 const optionsList = [
@@ -41,7 +39,7 @@ const optionsList = [
 ];
 
 ```
-#### Returned Object
+### Returned Object
 
 The hook returns an object containing the fields to be used with the `<input />` elements along with the helpful methods to work with the form and its data.
 | Property     | Type                  | Description                                                    |
@@ -52,8 +50,8 @@ The hook returns an object containing the fields to be used with the `<input />`
 | handleReset | Function| handler `<form/>` reset event
 | handleChange | Function| handler for `<input/>` change event. requires `name` attribute to be present on the `<input/>` element matching the field name|
 
-##### Field Object
-###### properties
+#### Field Object
+##### properties
 Following are the properties of each field object returned in the `fields` array -
 
 | Property     | Type                  | Description                                                    |
@@ -65,14 +63,14 @@ Following are the properties of each field object returned in the `fields` array
 | error        | `string`              | field error set by using `setError` or `setFieldError` methods |
 | invalid      | `boolean`             | flag to indicate that field has invalid value                  |
 
-###### Methods
+##### Methods
 
 | Method   | Params                                       | Returns | Description                       |
 | -------- | -------------------------------------------- | ------- | --------------------------------- |
 | setValue | name: `string`, value: `string` \| `boolean` | `void`  | method to set a value of a field  |
 | setError | name: `string`, error: `string`              | `void`  | method to set an error on a field |
 
-###### Event Handlers
+##### Event Handlers
 
 | Name         | Element    | Event  | Description                                                                            |
 | ------------ | ---------- | ------ | -------------------------------------------------------------------------------------- |
