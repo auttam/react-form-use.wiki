@@ -4,31 +4,57 @@
 
 #### Arguments
 
-The hook accepts an array of field definitions that can have following properties-
+The hook accepts an array of options having following properties-
 
 | Property     | Type                                           | Default | Description                                                                 |
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | name         | string                                         |         | name of the field (required)                                                |
-| value        | string \| boolean                              | `''`    | initial value                                                               |
-| error        | string                                         |         | initial error                                                               |
-| valueChanged | callback `(value, setError, getField) => void` |         | called when the value of an input element gets changed, more details below. |
+| value        | string \| boolean                              | `''`    | initial value, must be a `boolean` if being used with a checkbox or a radio buttons                                                              |
+| transform     | callback (value)=>string                      |         | callback for transforming value when the value gets changed                               |
+| validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate value when the value gets changed. Marks field as invalid if returns `false` or when error is set using `setError` |
 
-#### Returns Object
-
-The hook returns an object containing the fields to be used with the `<input />` elements along with the handlers for handling their events. The returned object also contains some methods helpful for working with these fields.
+##### Example of `transform` and `validate` callbacks
 
 ```js
-const {
-  handleChange,
-  handleSubmit,
-  handleReset,
-  setValue,
-  setError,
-  ...fields
-} = useForm([{ name: 'name' }, { name: 'email' }]);
-```
+const optionsList = [
+  {
+    name: "enroll",
+    value: false
+  },
+  {
+    name: "email",
+    value: "",
+    // transform value on change
+    transform: value => value.toUpperCase(),
+    // validate value on change
+    validate: ({ value, setError, getField }) => {
+      // updated value of the field
+      console.log(value);
+      // getting data of another field
+      const enroll = getField("enroll");
+      // setting error on the email field
+      if (enroll.value && !value) {
+        setError("Email cannot be blank");
+      }
+    }
+  }
+];
 
-Following are the properties of each field object returned -
+```
+#### Returned Object
+
+The hook returns an object containing the fields to be used with the `<input />` elements along with the helpful methods to work with the form and its data.
+| Property     | Type                  | Description                                                    |
+| ------------ | --------------------- | -------------------------------------------------------------- |
+| fields | Array<Field> | array of fields in the same order the options are passed to the hook |
+| setFieldValue|Function(fieldName:String,value:String\|Boolean)| method to set field value|
+| setFieldError|Function(fieldName:String,error:String)|method to set field error |
+| handleReset | Function| handler `<form/>` reset event
+| handleChange | Function| handler for `<input/>` change event. requires `name` attribute to be present on the `<input/>` element matching the field name|
+
+##### Field Object
+###### properties
+Following are the properties of each field object returned in the `fields` array -
 
 | Property     | Type                  | Description                                                    |
 | ------------ | --------------------- | -------------------------------------------------------------- |
@@ -39,26 +65,15 @@ Following are the properties of each field object returned -
 | error        | `string`              | field error set by using `setError` or `setFieldError` methods |
 | invalid      | `boolean`             | flag to indicate that field has invalid value                  |
 
-#### Event Handlers
-
-| Name         | Element    | Event  | Description                                                                            |
-| ------------ | ---------- | ------ | -------------------------------------------------------------------------------------- |
-| handleChange | `<input/>` | change | updates field's value, element must have a name matching the name of the defined field |
-| handleReset  | `<form/>`  | reset  | reset values and errors to the initial value                                           |
-
-#### Methods
+###### Methods
 
 | Method   | Params                                       | Returns | Description                       |
 | -------- | -------------------------------------------- | ------- | --------------------------------- |
 | setValue | name: `string`, value: `string` \| `boolean` | `void`  | method to set a value of a field  |
 | setError | name: `string`, error: `string`              | `void`  | method to set an error on a field |
 
-#### Callbacks
+###### Event Handlers
 
-`valueChanged` (value, setError, getField)=>void
-
-| Param    | Type                         | Description                                |
-| -------- | ---------------------------- | ------------------------------------------ | -------------------------- |
-| value    | value: `string` \| `boolean` |                                            | current value of the field |
-| setError | (error: `string`)=> `void`   | function to set field error                |
-| getField | (name: `string`=> `Object`   | function to get another field by its name. |
+| Name         | Element    | Event  | Description                                                                            |
+| ------------ | ---------- | ------ | -------------------------------------------------------------------------------------- |
+| handleChange | `<input/>` | change | updates field's value, element |
