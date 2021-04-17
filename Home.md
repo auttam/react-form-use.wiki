@@ -8,7 +8,7 @@ The hook accepts an array of options and returns an array of field objects. Thes
 ```jsx
 import React from "react";
 // 1. import hook
-import useForm from "react-form-use";
+import { useForm } from "react-form-use";
 
 export default function App() {
   // 2. Create fields by passing options for each field
