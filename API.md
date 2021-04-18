@@ -8,7 +8,7 @@ The hook accepts an array of options with following properties-
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | name         | string                                         |         | name of the field (required)                                                |
 | value        | string \| boolean                              | `''`    | initial value, must be a `boolean` if being used with a checkbox or a radio buttons                                                              |
-| transform     | callback (value)=>string                      |         | callback for transforming value when the value gets changed                               |
+| transform     | callback `(newValue, prev) => string`         |         | callback for transforming value when the value gets changed                               |
 | validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate value when the value gets changed. Marks field as invalid if returns `false` or when error is set using `setError` |
 
 #### Passing `transform` and `validate` callbacks
@@ -47,8 +47,10 @@ The hook returns an object containing the fields to be used with the `<input />`
 | fields | Array<Field> | array of fields in the same order the options are passed to the hook |
 | setFieldValue|Function(fieldName:String,value:String\|Boolean)| method to set field value|
 | setFieldError|Function(fieldName:String,error:String)|method to set field error |
-| handleReset | Function| handler `<form/>` reset event
-| handleChange | Function| handler for `<input/>` change event. requires `name` attribute to be present on the `<input/>` element matching the field name|
+| reset | Function| method to reset all fields to the initial values |
+| validate | Function| method to run `validate` callbacks of all the fields |
+| isDirty | Function| flag that indicates at least one of the fields is dirty |
+| isInvalid| Function| flag that indicates at least one of the fields is invalid |
 
 #### Field Object
 ##### properties
@@ -69,6 +71,7 @@ Following are the properties of each field object returned in the `fields` array
 | -------- | -------------------------------------------- | ------- | --------------------------------- |
 | setValue | name: `string`, value: `string` \| `boolean` | `void`  | method to set a value of a field  |
 | setError | name: `string`, error: `string`              | `void`  | method to set an error on a field |
+| validate |                                              | `void`  | method to validate the field by running its `validate` callback |
 
 ##### Event Handlers
 
