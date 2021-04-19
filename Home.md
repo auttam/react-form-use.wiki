@@ -42,4 +42,4 @@ Run the above example [here](https://stackblitz.com/edit/react-cmpteu?embed=1&fi
 3. [Validating field](https://stackblitz.com/edit/react-gy4ws9?embed=1&file=src/App.js)
 4. [Reset all fields to the initial values](https://stackblitz.com/edit/react-9zcpg5?embed=1&file=src/App.js)
 5. [Allow/prevent value change conditionally](https://stackblitz.com/edit/react-srdjzj?embed=1&file=src/App.js)
-6. [Submit form data](https://stackblitz.com/edit/react-vdany9?embed=1&file=src/App.js)
+6. [Submit form data](https://stackblitz.com/edit/react-vdany9?devtoolsheight=33&embed=1&file=src/App.js&hideNavigation=1)
