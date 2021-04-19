@@ -2,8 +2,11 @@
 
 ### Arguments
 
-The hook accepts an array of options with following properties-
+The hook accepts 2 arguments 
+- An `Array` of the field specific options (required)
+- An `Object` of form options (optional)
 
+#### Field Options
 | Property     | Type                                           | Default | Description                                                                 |
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | name         | string                                         |         | name of the field (required)                                                |
@@ -11,7 +14,7 @@ The hook accepts an array of options with following properties-
 | transform     | callback `(newValue, prev) => string`         |         | callback for transforming value when the value gets changed                               |
 | validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate value when the value gets changed. Marks field as invalid if returns `false` or when error is set using `setError` |
 
-#### Passing `transform` and `validate` callbacks
+##### Passing `transform` and `validate` callbacks
 
 ```js
 const optionsList = [
@@ -39,6 +42,13 @@ const optionsList = [
 ];
 
 ```
+#### Form Options
+| Property     | Type                                           | Default | Description                                                                 |
+| ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| submit       | callback `({getValue, getFields, getObject}) => void` |         | called when form is submitted (via form helper `submit()` or when `handleSubmit` is triggered) |
+
+Check [this example](https://stackblitz.com/edit/react-vdany9?embed=1&file=src/App.js) on how to submit the form using `submit` callback.
+
 ### Returned Object
 
 The hook returns an object containing the fields to be used with the `<input />` elements along with the helpful methods to work with the form and its data.
@@ -48,7 +58,10 @@ The hook returns an object containing the fields to be used with the `<input />`
 | setFieldValue|Function(fieldName:String,value:String\|Boolean)| method to set field value|
 | setFieldError|Function(fieldName:String,error:String)|method to set field error |
 | reset | Function| method to reset all fields to the initial values |
-| validate | Function| method to run `validate` callbacks of all the fields |
+| submit | Function| method to manually call `submit` callback of the form options argument passed to the hook |
+| handleSubmit|Function| event handler for `<form />` on submit event. See [example.](https://stackblitz.com/edit/react-vdany9?embed=1&file=src/App.js)|
+
+### Returned Object
 | isDirty | Function| flag that indicates at least one of the fields is dirty |
 | isInvalid| Function| flag that indicates at least one of the fields is invalid |
 
