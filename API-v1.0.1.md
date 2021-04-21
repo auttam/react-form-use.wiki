@@ -1,18 +1,32 @@
-## **useForm**(Array) _returns_ Object
+## **useForm**(`Array`, `Object`) _returns_ `Object`
 
+```js
+const {
+  fields: [field1, field2, ...more],
+  ...helpers
+} = useForm(
+  [{ ...fieldOptions1 }, { ...fieldOptions2 }, ...moreOptions],
+  formOptions,
+);
+```
 ### Arguments
 
-The hook accepts 2 arguments 
-- An `Array` of the field specific options (required)
-- An `Object` of form options (optional)
+```js
+useform([...fieldOptionsList], {...formOptionsObject})
+```
+The hook, accepts 2 arguments:
+
+- An `Array` of options to create the fields
+- An `Object` with form specific options
 
 #### Field Options
+
 | Property     | Type                                           | Default | Description                                                                 |
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | name         | string                                         |         | name of the field (required)                                                |
-| value        | string \| boolean                              | `''`    | initial value, must be a `boolean` if being used with a checkbox or a radio buttons                                                              |
-| transform     | callback `(newValue, prev) => string`         |         | callback for transforming value when the value gets changed                               |
-| validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate value when the value gets changed. Marks field as invalid if returns `false` or when error is set using `setError` |
+| value        | string \| boolean                              | `''`    | initial value, must be a `boolean` if using directly on a checkbox or a radio button                                                           |
+| transform     | callback `(newValue, prev) => string`         |         | callback for transforming value when the value gets changed. See more details below.                               |
+| validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate the field onChange and onSubmit events of the `<input />` and `<form />` elements. Return 'true' to mark field as valid. See more details below.
 
 ##### Passing `transform` and `validate` callbacks
 
@@ -47,21 +61,26 @@ const optionsList = [
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | submit       | callback `({getValue, getFields, getObject}) => void` |         | called when form is submitted (via form helper `submit()` or when `handleSubmit` is triggered) |
 
-Check [this example](https://stackblitz.com/edit/react-vdany9?devtoolsheight=33&embed=1&file=src/App.js&hideNavigation=1) on how to submit the form using `submit` callback.
+Check [this example](https://stackblitz.com/edit/react-form-use-rv7unm?devtoolsheight=33&embed=1&file=src/App.js&hideExplorer=1&hideNavigation=1) to know more about using this callback.
 
 ### Returned Object
+```js
+const { fields: [], ...helpers } = useForm();
+```
+The `useForm` hook returns an `Object` that contains:
 
-The hook returns an object containing the fields to be used with the `<input />` elements along with the helpful methods to work with the form and its data.
+- an `Array` of fields, created in the same order as the field options were passed
+- additional helpers to work with the form
+
+Following are the properties of the returned object-
 | Property     | Type                  | Description                                                    |
 | ------------ | --------------------- | -------------------------------------------------------------- |
-| fields | Array<Field> | array of fields in the same order the options are passed to the hook |
-| setFieldValue|Function(fieldName:String,value:String\|Boolean)| method to set field value|
-| setFieldError|Function(fieldName:String,error:String)|method to set field error |
-| reset | Function| method to reset all fields to the initial values |
-| submit | Function| method to manually call `submit` callback of the form options argument passed to the hook |
+| fields | Array<Field> | array of fields in the same order the options are passed to the hook. See more details below. |
+| setFieldValue|Function(fieldName:String,value:String\|Boolean)| helper method to set any field value|
+| setFieldError|Function(fieldName:String,error:String)|helper method to set any field error |
+| reset | Function| method to reset all the fields to their initial values |
+| submit | Function| method to manually trigger `submit` callback of the form options argument passed to the hook |
 | handleSubmit|Function| event handler for `<form />` on submit event. See [example.](https://stackblitz.com/edit/react-vdany9?devtoolsheight=33&embed=1&file=src/App.js&hideNavigation=1)|
-
-### Returned Object
 | isDirty | Function| flag that indicates at least one of the fields is dirty |
 | isInvalid| Function| flag that indicates at least one of the fields is invalid |
 
@@ -84,7 +103,7 @@ Following are the properties of each field object returned in the `fields` array
 | -------- | -------------------------------------------- | ------- | --------------------------------- |
 | setValue | name: `string`, value: `string` \| `boolean` | `void`  | method to set a value of a field  |
 | setError | name: `string`, error: `string`              | `void`  | method to set an error on a field |
-| validate |                                              | `void`  | method to validate the field by running its `validate` callback |
+| validate |                                              | `void`  | method to manually trigger field validation|
 
 ##### Event Handlers
 
