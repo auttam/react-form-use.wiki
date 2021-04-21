@@ -20,5 +20,6 @@ const App = () => {
 Check [API page](https://github.com/auttam/react-form-use/wiki/API) for more details.
 
 ### More Examples
-- [Simple Form](https://stackblitz.com/edit/react-form-use-rv7unm?devtoolsheight=33&embed=1&file=src/App.js&hideExplorer=1&hideNavigation=1)
+- [Hello World Example - Basic Usage](https://stackblitz.com/edit/react-form-use-xwp127?embed=1&file=src/App.js&hideExplorer=1)
+- [Simple Form Example](https://stackblitz.com/edit/react-form-use-rv7unm?devtoolsheight=33&embed=1&file=src/App.js&hideExplorer=1&hideNavigation=1)
  
