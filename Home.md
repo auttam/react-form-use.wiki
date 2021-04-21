@@ -1,40 +1,20 @@
 ## react-form-use hook
+A simple hook for your react forms.
 
-The `react-form-use` is a react hook that makes it easy to work with the multiple form controls in the react components.
-
-### Basic use - Creating the fields
-The hook accepts an array of options and returns an array of field objects. These field objects contains data as well as methods to be used with the input controls.
+### Basic usage
+You can use the hook to simply create the state of your input control or build the whole form using the hook. Following example shows creating a single field for an input control -
 
 ```jsx
 import React from "react";
-// 1. import hook
 import { useForm } from "react-form-use";
 
-export default function App() {
-  // 2. Create fields by passing options for each field
-  //    Note: fields are return in the same order the options are passed to the hook
+const App = () => {
   const {
-    fields: [myField1, myField2]
-  } = useForm([
-    { name: "myField1", value: "v1" },
-    { name: "myField2", value: "v2" }
-  ]);
+    fields: [myField],
+  } = useForm([{ name: "myField" }]);
 
-  return (
-    <div>
-      <h1>Basic Use - Creating the fields</h1>
-      {/* 3. Use the Fields with the form controls */}
-      <input value={myField1.value} onChange={myField1.handleChange} />
-      <input value={myField2.value} onChange={myField2.handleChange} />
-      <pre>
-        <p>{JSON.stringify(myField1, null, 2)}</p>
-        <p>{JSON.stringify(myField2, null, 2)}</p>
-      </pre>
-    </div>
-  );
-}
+  return <input value={myField.value} onChange={myField.handleChange} />;
+};
+
 ```
-Run the above example [here](https://stackblitz.com/edit/react-cmpteu?embed=1&file=src/App.js).
-
-### More Examples
-
+Check [API page](https://github.com/auttam/react-form-use/wiki/API) for more details.
