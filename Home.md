@@ -20,7 +20,7 @@ const App = () => {
 Check [API page](https://github.com/auttam/react-form-use/wiki/API) for more details.
 
 ### More Examples
-- [Hello World Example - Basic Usage](https://stackblitz.com/edit/react-form-use-xwp127?embed=1&file=src/App.js&hideExplorer=1)
+- [Hello World Example](https://stackblitz.com/edit/react-form-use-xwp127?embed=1&file=src/App.js&hideExplorer=1) - Basic Usage
 - [Simple Form Example](https://stackblitz.com/edit/react-form-use-rv7unm?devtoolsheight=33&embed=1&file=src/App.js&hideExplorer=1&hideNavigation=1) - Field validation, Custom error message, Form reset, Form submit
 - [Transform Value Example](https://stackblitz.com/edit/react-form-use-6a6n9q?embed=1&file=src/App.js&hideExplorer=1) - Modify the value onChange using the `transform` callback
-- [Working with single and multiple Select elements](https://stackblitz.com/edit/react-form-use-hrrwov?embed=1&file=src/App.js&hideExplorer=1)
+- [Select Element Example](https://stackblitz.com/edit/react-form-use-hrrwov?embed=1&file=src/App.js&hideExplorer=1) - Working with single and multiple Select elements
