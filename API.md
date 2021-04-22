@@ -24,7 +24,7 @@ The hook, accepts 2 arguments:
 | Property     | Type                                           | Default | Description                                                                 |
 | ------------ | ---------------------------------------------- | ------- | --------------------------------------------------------------------------- |
 | name         | string                                         |         | name of the field (required)                                                |
-| value        | string \| boolean                              | `''`    | initial value, must be a `boolean` if using directly on a checkbox or a radio button                                                           |
+| value        | any                                            | `''`    | initial value, value type depends on the input element type. For example `Boolean` for checkbox, `Array` for multiple select, `String` for text and similar input elements. **Note:** The value must be initialized with the correct type when using with the non-text input types |
 | transform     | callback `(newValue, prev) => string`         |         | callback for transforming value when the value gets changed. See more details below.                               |
 | validate| callback `({value, setError, getField}) => boolean\|void` |         | callback to validate the field onChange and onSubmit events of the `<input />` and `<form />` elements. Return 'true' to mark field as valid. See more details below.
 
@@ -76,8 +76,8 @@ Following are the properties of the returned object-
 | Property     | Type                  | Description                                                    |
 | ------------ | --------------------- | -------------------------------------------------------------- |
 | fields | Array<Field> | array of fields in the same order the options are passed to the hook. See more details below. |
-| setFieldValue|Function(fieldName:String,value:String\|Boolean)| helper method to set any field value|
-| setFieldError|Function(fieldName:String,error:String)|helper method to set any field error |
+| setFieldValue|Function(fieldName:String, value:any)| helper method to set any field value|
+| setFieldError|Function(fieldName:String, error:String)|helper method to set any field error |
 | reset | Function| method to reset all the fields to their initial values |
 | submit | Function| method to manually trigger `submit` callback of the form options argument passed to the hook |
 | handleSubmit|Function| event handler for `<form />` on submit event. See [example.](https://stackblitz.com/edit/react-vdany9?devtoolsheight=33&embed=1&file=src/App.js&hideNavigation=1)|
@@ -91,8 +91,8 @@ Following are the properties of each field object returned in the `fields` array
 | Property     | Type                  | Description                                                    |
 | ------------ | --------------------- | -------------------------------------------------------------- |
 | name         | `string`              | name of the field                                              |
-| value        | `string` \| `boolean` | value of the field                                             |
-| initialValue | `string` \| `boolean` | initial value of the field                                     |
+| value        | `any` | value of the field                                             |
+| initialValue | `any` | initial value of the field                                     |
 | dirty        | `boolean`             | flag to indicate that the value has been changed               |
 | error        | `string`              | field error set by using `setError` or `setFieldError` methods |
 | invalid      | `boolean`             | flag to indicate that field has invalid value                  |
@@ -101,7 +101,7 @@ Following are the properties of each field object returned in the `fields` array
 
 | Method   | Params                                       | Returns | Description                       |
 | -------- | -------------------------------------------- | ------- | --------------------------------- |
-| setValue | name: `string`, value: `string` \| `boolean` | `void`  | method to set a value of a field  |
+| setValue | name: `string`, value: `any` | `void`  | method to set a value of a field  |
 | setError | name: `string`, error: `string`              | `void`  | method to set an error on a field |
 | validate |                                              | `void`  | method to manually trigger field validation|
 
