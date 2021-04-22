@@ -50,7 +50,9 @@ const optionsList = [
       // setting error on the email field
       if (enroll.value && !value) {
         setError("Email cannot be blank");
+        return false; // validation failed
       }
+      return true; // validation passed
     }
   }
 ];
